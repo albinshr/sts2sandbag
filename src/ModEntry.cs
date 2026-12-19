@@ -1,0 +1,36 @@
+using System;
+using HarmonyLib;
+using MegaCrit.Sts2.Core.Logging;
+using MegaCrit.Sts2.Core.Modding;
+
+namespace Sandbag;
+
+[ModInitializer("Initialize")]
+public static class ModEntry
+{
+    private static readonly Type[] PatchClasses =
+    {
+        typeof(MainMenuPatch),
+        typeof(CombatRoomPatch),
+        typeof(SandbagArtPatch)
+    };
+
+    public static void Initialize()
+    {
+        Harmony harmony = new Harmony("sandbag");
+        int applied = 0;
+        foreach (Type patchClass in PatchClasses)
+        {
+            try
+            {
+                harmony.CreateClassProcessor(patchClass).Patch();
+                applied++;
+            }
+            catch (Exception ex)
+            {
+                Log.Error($"[Sandbag] patch {patchClass.Name} failed: {ex.Message}");
+            }
+        }
+        Log.Info($"[Sandbag] loaded: {applied}/{PatchClasses.Length} patches applied");
+    }
+}
