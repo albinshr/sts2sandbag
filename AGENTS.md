@@ -25,3 +25,18 @@ DOTNET_ROOT=$HOME/.dotnet DOTNET_ROLL_FORWARD=Major \
   -t <Full.Type.Name> \
   "$HOME/Library/Application Support/Steam/steamapps/common/Slay the Spire 2/SlayTheSpire2.app/Contents/Resources/data_sts2_macos_arm64/sts2.dll"
 ```
+
+## Isolated headless runtime test
+
+Use a temporary `HOME` and a temporary working directory containing `steam_appid.txt` with `2868840`. This avoids touching the active game. First launch once, then seed the isolated account-level `settings.save` with:
+
+```json
+"mod_settings": {
+  "mods_enabled": true,
+  "mod_list": [{ "id": "Sandbag", "is_enabled": true, "source": "mods_directory" }]
+},
+"seen_ea_disclaimer": true,
+"skip_intro_logo": true
+```
+
+Then run the game binary with `--headless --log-file <path>`. Inspect the log for `[Sandbag] loaded: 3/3 patches applied`. Steam cloud can copy real profile data into the temporary home; do not use this method to test progression-changing behavior.

@@ -22,7 +22,7 @@ The build expects:
 
 - macOS Steam installation at the default path
 - .NET 9 SDK at `$HOME/.dotnet/dotnet`
-- STS2 `v0.115.0` or newer
+- STS2 `v0.115.0` (tested version)
 
 Set `DOTNET` or `MODS` to override those paths.
 
