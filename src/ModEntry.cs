@@ -12,7 +12,23 @@ public static class ModEntry
     {
         typeof(MainMenuPatch),
         typeof(CombatRoomPatch),
-        typeof(SandbagArtPatch)
+        typeof(SandbagArtPatch),
+        typeof(SandboxCardLibraryOpenedPatch),
+        typeof(SandboxCardLibraryClosedPatch),
+        typeof(SandboxRelicCollectionOpenedPatch),
+        typeof(SandboxRelicCollectionClosedPatch),
+        typeof(SandboxCardVisibilityPatch),
+        typeof(SandboxRelicVisibilityPatch),
+        typeof(SandboxUnlockStatePatch),
+        typeof(SandboxRelicSeenPatch),
+        typeof(SandboxCardFilterPatch),
+        typeof(SandboxCardPoolFilterPatch),
+        typeof(SandboxCardDetailPatch),
+        typeof(InspectCardActionsPatch),
+        typeof(InspectCardActionsClosePatch),
+        typeof(InspectRelicActionsPatch),
+        typeof(InspectRelicActionsClosePatch),
+        typeof(SandboxRelicSavePatch)
     };
 
     public static void Initialize()

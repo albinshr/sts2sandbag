@@ -39,4 +39,10 @@ Use a temporary `HOME` and a temporary working directory containing `steam_appid
 "skip_intro_logo": true
 ```
 
-Then run the game binary with `--headless --log-file <path>`. Inspect the log for `[Sandbag] loaded: 3/3 patches applied`. Steam cloud can copy real profile data into the temporary home; do not use this method to test progression-changing behavior.
+Then run the game binary with `--headless --log-file <path>`. Inspect the log for `[Sandbag] loaded: 19/19 patches applied`. Steam cloud can copy real profile data into the temporary home; do not use this method to test progression-changing behavior.
+
+## Compendium runtime verification
+
+The compendium flow has been verified in an isolated instance by emitting the real UI signals: main-menu Sandbag button, combat ADD CARDS/ADD RELICS buttons, card-library detail opening, inspect-card actions, and inspect-relic action. Temporary probes should not be committed; the final build intentionally has no auto-start or probe code.
+
+When opening `NCapstoneSubmenuStack` directly, its private `Type` must be set to `CapstoneSubmenuType.Compendium`; otherwise top-bar animation can throw `ArgumentOutOfRangeException` because the default `None` enum is not handled by `GetCapstoneSubmenuType`.

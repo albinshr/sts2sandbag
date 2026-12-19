@@ -8,7 +8,12 @@ A minimal sandbox mod. It adds a **Sandbag** entry to the main menu. Clicking it
 - 100 energy
 - one passive sandbag enemy with 999,999,999 HP
 
-During combat, use **ADD TO HAND**, **ADD TO DRAW**, or **ADD TO DECK**. Pick up to 5 cards in the card grid, then confirm. Repeat as often as you want. Draw affects the current combat. Deck adds persistent run cards.
+During combat, use **ADD CARDS** or **ADD RELICS**:
+
+- **ADD CARDS** opens the vanilla card library. Search or filter, click a card, then use **ADD TO HAND**, **ADD TO DRAW**, or **ADD TO DECK** on the inspect screen.
+- **ADD RELICS** opens the vanilla relic collection. Click a relic, then use **ADD RELIC** on the inspect screen.
+
+The sandbox compendium bypasses normal discovery and pool restrictions, so cards and relics from every character are available. Draw affects the current combat. Deck adds persistent run cards. Adding relics in sandbox does not mark them as seen in your profile.
 
 ## Install
 
@@ -61,6 +66,6 @@ scripts/install.sh   build and local install script
 ## Current MVP limits
 
 - static sprite, no custom hit animation
-- picker uses the game's standard card grid
+- card inspect buttons are mouse-oriented rather than controller-first
 - sandbox is combat-only; post-combat flow is not a real game mode
 - art changes require reinstalling or replacing the installed PNG, then re-entering the combat
