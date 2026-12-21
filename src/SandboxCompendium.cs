@@ -4,6 +4,7 @@ using HarmonyLib;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
+using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.Logging;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Nodes;
@@ -59,6 +60,22 @@ internal static class SandboxCompendium
         catch (Exception ex)
         {
             Log.Error($"[Sandbag] open relic compendium failed: {ex}");
+        }
+    }
+
+    public static void AddEnergy()
+    {
+        if (InSandboxCombat)
+        {
+            TaskHelper.RunSafely(PlayerCmd.GainEnergy(1m, SandboxMode.CurrentPlayer!));
+        }
+    }
+
+    public static void AddStar()
+    {
+        if (InSandboxCombat)
+        {
+            TaskHelper.RunSafely(PlayerCmd.GainStars(1m, SandboxMode.CurrentPlayer!));
         }
     }
 

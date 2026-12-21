@@ -28,7 +28,15 @@ public static class ModEntry
         typeof(InspectCardActionsClosePatch),
         typeof(InspectRelicActionsPatch),
         typeof(InspectRelicActionsClosePatch),
-        typeof(SandboxRelicSavePatch)
+        typeof(SandboxRelicSavePatch),
+        typeof(CardGridAddButtonPatch),
+        typeof(CardGridAddButtonCleanupPatch),
+        typeof(CardGridHoverScalePatch),
+        typeof(RelicQuickAddEntryPatch),
+        typeof(RelicQuickAddPressedPatch),
+        typeof(RelicQuickAddHintPatch),
+        typeof(SandbagDefeatPatch),
+        typeof(SandbagDefeatSavePatch)
     };
 
     public static void Initialize()

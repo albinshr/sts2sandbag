@@ -3,10 +3,10 @@
   "name": "Sandbag Mode",
   "author": "Albinshr",
   "description": "Adds a sandbox battle with an empty deck, a passive high-HP sandbag, and card picker buttons.",
-  "version": "0.1.0",
+  "version": "0.1.5",
   "has_pck": false,
   "has_dll": true,
   "min_game_version": "0.115.0",
   "dependencies": [],
-  "affects_gameplay": true
+  "affects_gameplay": false
 }

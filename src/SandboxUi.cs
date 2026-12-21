@@ -21,6 +21,15 @@ internal static class SandboxUi
         return button;
     }
 
+    public static Label MakeLabel(string name)
+    {
+        var label = new Label { Name = name, MouseFilter = Control.MouseFilterEnum.Ignore };
+        label.AddThemeFontSizeOverride("font_size", 22);
+        label.AddThemeColorOverride("font_outline_color", Colors.Black);
+        label.AddThemeConstantOverride("outline_size", 8);
+        return label;
+    }
+
     private static StyleBoxFlat MakeStyle(Color color)
     {
         return new StyleBoxFlat

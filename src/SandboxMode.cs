@@ -1,6 +1,7 @@
 using System;
 using System.Linq;
 using System.Threading.Tasks;
+using Godot;
 using MegaCrit.Sts2.Core.Assets;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Helpers;
@@ -25,10 +26,18 @@ internal static class SandboxMode
 
     public static void StartFromMenu()
     {
-        TaskHelper.RunSafely(Start());
+        TaskHelper.RunSafely(Start(ModelDb.Character<Ironclad>(), switching: false));
     }
 
-    private static async Task Start()
+    public static void SwitchCharacter(CharacterModel character)
+    {
+        if (SandboxCompendium.InSandboxCombat)
+        {
+            TaskHelper.RunSafely(Start(character, switching: true));
+        }
+    }
+
+    private static async Task Start(CharacterModel character, bool switching)
     {
         if (_starting)
         {
@@ -37,7 +46,14 @@ internal static class SandboxMode
         _starting = true;
         try
         {
-            Player player = Player.CreateForNewRun<Ironclad>(UnlockState.all, NetSingleplayerGameService.defaultNetId);
+            if (switching)
+            {
+                await NGame.Instance!.Transition.FadeOut();
+                RunManager.Instance.CleanUp();
+                NGame.Instance.RootSceneContainer.SetCurrentScene(new Control());
+            }
+
+            Player player = Player.CreateForNewRun(character, UnlockState.all, NetSingleplayerGameService.defaultNetId);
             player.Deck.Clear(silent: true);
             foreach (var relic in player.Relics.ToList())
             {
@@ -49,7 +65,6 @@ internal static class SandboxMode
             }
             player.Creature.SetMaxHpInternal(1000m);
             player.Creature.SetCurrentHpInternal(1000m);
-            player.MaxEnergy = 100;
 
             var acts = ActModel.GetDefaultList().Select(a => a.ToMutable()).ToList();
             RunState runState = RunState.CreateForNewRun(
@@ -78,6 +93,10 @@ internal static class SandboxMode
                     encounter,
                     showTransition: false);
             }
+            if (switching)
+            {
+                await NGame.Instance.Transition.FadeIn();
+            }
         }
         catch (Exception ex)
         {
@@ -85,6 +104,10 @@ internal static class SandboxMode
             try
             {
                 RunManager.Instance.CleanUp();
+                if (switching)
+                {
+                    await NGame.Instance!.ReturnToMainMenu();
+                }
             }
             catch (Exception cleanupEx)
             {
