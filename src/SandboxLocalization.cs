@@ -13,10 +13,6 @@ internal static class SandboxLocalization
         {
             ["SANDBAG"] = "Sandbag"
         });
-        Merge("card_selection", new Dictionary<string, string>
-        {
-            ["TO_SANDBAG_ADD"] = "Choose up to [blue]{MaxCount}[/blue] cards to add."
-        });
         Merge("monsters", new Dictionary<string, string>
         {
             ["SANDBAG_MONSTER.name"] = "Sandbag"

@@ -5,6 +5,8 @@ namespace Sandbag;
 
 internal sealed class StepSlider
 {
+    public const float RowHeight = 30f;
+
     private readonly HSlider _slider;
     private readonly Label _value;
 
@@ -16,7 +18,7 @@ internal sealed class StepSlider
 
     public StepSlider(string name, int min, int value, Texture2D? icon = null)
     {
-        Row = new HBoxContainer { CustomMinimumSize = new Vector2(0f, 30f), MouseFilter = Control.MouseFilterEnum.Pass };
+        Row = new HBoxContainer { CustomMinimumSize = new Vector2(0f, RowHeight), MouseFilter = Control.MouseFilterEnum.Pass };
         Row.AddThemeConstantOverride("separation", 6);
         if (icon != null)
         {

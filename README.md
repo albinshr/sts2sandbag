@@ -14,7 +14,7 @@ You start as Ironclad. The tools sit on the right side of the screen:
 - **+ RELICS** opens the vanilla relic collection. Click a relic to add it. A badge shows how many you have. Right-click a relic to inspect it.
 - **CONTROLS** shows or hides the tuning panel. Drag a slider for big changes, or use **-** and **+** to change it by 1.
   - **Energy:** choose an amount from 1 to 99, then press the **+N** button. Added energy lasts for the current turn.
-  - **Stars, Arrows, Orb slots or Summon:** works the same way, using what your character uses. The game caps orb slots at 10.
+  - **Character resource:** works the same way, and matches your character: Stars for the Regent, Arrows for the Fool, Orb slots for the Defect (the game caps these at 10), and Summon for the Necrobinder. Adding another character's card to your build shows their resource too.
   - **Bag attack:** how much damage the sandbag deals each turn. 0 turns it off.
   - **Buffs and debuffs:** pick **ON SANDBAG** or **ON YOU**, then set each power from 0 to 99. The sliders follow the live amounts, and 0 removes the power.
 - **RESTART** (bottom right) starts the fight again at full HP with the same character, cards and relics. Your deck is shuffled and you draw a normal opening hand.

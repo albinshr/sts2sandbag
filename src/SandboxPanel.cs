@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using Godot;
@@ -20,7 +21,6 @@ internal static class SandboxPanel
     private static bool _controlsOpen;
     private static bool _targetSandbag = true;
     private static int _energy = 1;
-    private static int _resource = 1;
 
     public static void Attach(Control parent)
     {
@@ -66,7 +66,8 @@ internal static class SandboxPanel
         panel.AddChild(content);
 
         AddGainRow(content, "Energy", _energy, amount => _energy = amount, SandboxCompendium.AddEnergy);
-        AddGainRow(content, SandboxCompendium.ResourceName, _resource, amount => _resource = amount, SandboxCompendium.AddResource);
+        var resourceRows = CharacterResource.All.ToDictionary(resource => resource, resource =>
+            AddGainRow(content, resource.Name, resource.Amount, amount => resource.Amount = amount, resource.Add));
 
         var attack = new StepSlider("Bag attack", 0, SandbagMonster.AttackDamage);
         attack.Changed += SandboxCompendium.SetAttackDamage;
@@ -82,7 +83,6 @@ internal static class SandboxPanel
         var scroll = new ScrollContainer
         {
             Name = "Powers",
-            CustomMinimumSize = new Vector2(0f, 196f),
             HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled
         };
         VBoxContainer powers = MakeColumn("List", Vector2.Zero);
@@ -99,7 +99,28 @@ internal static class SandboxPanel
         padding.AddChild(powers);
         scroll.AddChild(padding);
         content.AddChild(scroll);
+
+        var sync = new Timer { WaitTime = 0.2, Autostart = true };
+        sync.Timeout += () => ShowRelevantResources(resourceRows, scroll);
+        panel.AddChild(sync);
+        ShowRelevantResources(resourceRows, scroll);
         return panel;
+    }
+
+    // Each extra row takes its height from the power list, so the panel never grows over the footer.
+    private static void ShowRelevantResources(Dictionary<CharacterResource, Control> rows, ScrollContainer powers)
+    {
+        if (SandboxMode.CurrentPlayer is not { } player)
+        {
+            return;
+        }
+        int visible = 0;
+        foreach ((CharacterResource resource, Control row) in rows)
+        {
+            row.Visible = resource.IsRelevant(player);
+            visible += row.Visible ? 1 : 0;
+        }
+        powers.CustomMinimumSize = new Vector2(0f, 234f - visible * (StepSlider.RowHeight + Gap));
     }
 
     private static PowerModel[] PowerChoices()
@@ -114,10 +135,10 @@ internal static class SandboxPanel
         };
     }
 
-    private static void AddGainRow(VBoxContainer content, string name, int amount, Action<int> store, Action<int> gain)
+    private static Control AddGainRow(VBoxContainer content, string name, int amount, Action<int> store, Action<int> gain)
     {
         var slider = new StepSlider(name, 1, amount);
-        Button add = SandboxUi.MakeButton($"+{amount}", 54f, 30f);
+        Button add = SandboxUi.MakeButton($"+{amount}", 54f, StepSlider.RowHeight);
         add.Pressed += () => gain(slider.Value);
         slider.Changed += value =>
         {
@@ -126,6 +147,7 @@ internal static class SandboxPanel
         };
         slider.ReplaceValueLabel(add);
         content.AddChild(slider.Row);
+        return slider.Row;
     }
 
     // The slider mirrors the live power amount, so it stays right when cards or turns change it.

@@ -6,12 +6,10 @@ using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
-using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.Logging;
 using MegaCrit.Sts2.Core.Models;
-using MegaCrit.Sts2.Core.Models.Characters;
 using MegaCrit.Sts2.Core.Nodes;
 using MegaCrit.Sts2.Core.Nodes.Screens;
 using MegaCrit.Sts2.Core.Nodes.Screens.Capstones;
@@ -73,44 +71,6 @@ internal static class SandboxCompendium
         if (InSandboxCombat)
         {
             TaskHelper.RunSafely(PlayerCmd.GainEnergy(amount, SandboxMode.CurrentPlayer!));
-        }
-    }
-
-    public static string ResourceName => SandboxMode.CurrentPlayer?.Character switch
-    {
-        Fool => "Arrows",
-        Defect => "Orb slots",
-        Necrobinder => "Summon",
-        _ => "Stars"
-    };
-
-    public static void AddResource(int amount)
-    {
-        if (InSandboxCombat)
-        {
-            TaskHelper.RunSafely(AddResource(SandboxMode.CurrentPlayer!, amount));
-        }
-    }
-
-    private static async Task AddResource(Player player, int amount)
-    {
-        switch (player.Character)
-        {
-            case Fool:
-                for (int i = 0; i < amount; i++)
-                {
-                    ArrowCmd.GainArrowSlot(player);
-                }
-                break;
-            case Defect:
-                await OrbCmd.AddSlots(player, amount);
-                break;
-            case Necrobinder:
-                await OstyCmd.Summon(new BlockingPlayerChoiceContext(), player, amount, null);
-                break;
-            default:
-                await PlayerCmd.GainStars(amount, player);
-                break;
         }
     }
 
