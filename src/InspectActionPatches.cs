@@ -47,12 +47,11 @@ internal static class InspectCardActionsPatch
         var actions = new HBoxContainer
         {
             Name = ActionsName,
-            Position = new Vector2(680f, 930f)
+            Position = new Vector2(775f, 930f)
         };
         actions.AddThemeConstantOverride("separation", 10);
         AddCardButton(actions, screen, "ADD TO HAND", PileType.Hand);
         AddCardButton(actions, screen, "ADD TO DRAW", PileType.Draw);
-        AddCardButton(actions, screen, "ADD TO DECK", PileType.Deck);
         return actions;
     }
 

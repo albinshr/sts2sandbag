@@ -37,18 +37,17 @@ internal static class CardGridAddButtonPatch
 
     private static HBoxContainer AddActions(NGridCardHolder holder)
     {
-        const float buttonWidth = 108f;
+        const float buttonWidth = 148f;
         const int separation = 4;
         var actions = new HBoxContainer
         {
             Name = ActionsName,
-            Position = new Vector2(-(buttonWidth * 3 + separation * 2) * 0.5f, NCard.defaultSize.Y * 0.5f + 2f),
+            Position = new Vector2(-(buttonWidth * 2 + separation) * 0.5f, NCard.defaultSize.Y * 0.5f + 2f),
             MouseFilter = Control.MouseFilterEnum.Pass
         };
         actions.AddThemeConstantOverride("separation", separation);
         AddButton(actions, holder, "ADD TO HAND", PileType.Hand, buttonWidth);
         AddButton(actions, holder, "ADD TO DRAW", PileType.Draw, buttonWidth);
-        AddButton(actions, holder, "ADD TO DECK", PileType.Deck, buttonWidth);
         holder.AddChild(actions);
         return actions;
     }
@@ -57,7 +56,7 @@ internal static class CardGridAddButtonPatch
     {
         Button button = SandboxUi.MakeButton(text);
         button.CustomMinimumSize = new Vector2(width, 30f);
-        button.AddThemeFontSizeOverride("font_size", 14);
+        button.AddThemeFontSizeOverride("font_size", 18);
         button.FocusMode = Control.FocusModeEnum.None;
         button.MouseFilter = Control.MouseFilterEnum.Pass;
         button.Pressed += () => TaskHelper.RunSafely(

@@ -14,7 +14,7 @@ internal static class SandbagArtPatch
     {
         try
         {
-            if (__instance.Entity?.CombatState?.Encounter is not SandbagEncounter || !__instance.Entity.IsMonster)
+            if (__instance.Entity?.Monster is not SandbagMonster)
             {
                 return;
             }
@@ -35,11 +35,13 @@ internal static class SandbagArtPatch
             {
                 Name = "SandbagSprite",
                 Texture = texture,
-                Position = bottomCenter - new Vector2(0f, textureSize.Y * scale * 0.5f),
+                Position = bottomCenter,
+                Offset = new Vector2(0f, -textureSize.Y * 0.5f),
                 Scale = Vector2.One * scale
             };
             __instance.AddChild(sprite);
             __instance.MoveChild(sprite, 1);
+            SandbagFeedback.Attach(sprite);
         }
         catch (Exception ex)
         {

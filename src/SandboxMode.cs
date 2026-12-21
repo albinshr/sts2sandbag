@@ -3,6 +3,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using Godot;
 using MegaCrit.Sts2.Core.Assets;
+using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.Logging;
@@ -35,6 +36,42 @@ internal static class SandboxMode
         {
             TaskHelper.RunSafely(Start(character, switching: true));
         }
+    }
+
+    public static void RestartFight()
+    {
+        if (SandboxCompendium.InSandboxCombat)
+        {
+            TaskHelper.RunSafely(Restart());
+        }
+    }
+
+    private static async Task Restart()
+    {
+        if (_starting)
+        {
+            return;
+        }
+        _starting = true;
+        try
+        {
+            Creature creature = CurrentPlayer!.Creature;
+            creature.SetCurrentHpInternal(creature.MaxHp);
+            await EnterFight();
+        }
+        finally
+        {
+            _starting = false;
+        }
+    }
+
+    private static Task EnterFight()
+    {
+        return RunManager.Instance.EnterRoomDebug(
+            RoomType.Monster,
+            MapPointType.Monster,
+            ModelDb.Encounter<SandbagEncounter>().ToMutable(),
+            showTransition: false);
     }
 
     private static async Task Start(CharacterModel character, bool switching)
@@ -86,12 +123,7 @@ internal static class SandboxMode
                 RunManager.Instance.Launch();
                 await RunManager.Instance.GenerateMap();
                 NGame.Instance!.RootSceneContainer.SetCurrentScene(NRun.Create(runState));
-                var encounter = ModelDb.Encounter<SandbagEncounter>().ToMutable();
-                await RunManager.Instance.EnterRoomDebug(
-                    RoomType.Monster,
-                    MapPointType.Monster,
-                    encounter,
-                    showTransition: false);
+                await EnterFight();
             }
             if (switching)
             {

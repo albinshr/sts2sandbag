@@ -39,7 +39,7 @@ Use a temporary `HOME` and a temporary working directory containing `steam_appid
 "skip_intro_logo": true
 ```
 
-Then run the game binary with `--headless --log-file <path>`. Inspect the log for `[Sandbag] loaded: 27/27 patches applied`. Steam cloud can copy real profile data into the temporary home; do not use this method to test progression-changing behavior.
+Then run the game binary with `--headless --log-file <path>`. Inspect the log for `[Sandbag] loaded: 28/28 patches applied`. Steam cloud can copy real profile data into the temporary home; do not use this method to test progression-changing behavior.
 
 ## Compendium runtime verification
 

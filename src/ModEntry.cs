@@ -36,7 +36,8 @@ public static class ModEntry
         typeof(RelicQuickAddPressedPatch),
         typeof(RelicQuickAddHintPatch),
         typeof(SandbagDefeatPatch),
-        typeof(SandbagDefeatSavePatch)
+        typeof(SandbagDefeatSavePatch),
+        typeof(SandbagDamagePatch)
     };
 
     public static void Initialize()

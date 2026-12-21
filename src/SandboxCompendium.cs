@@ -1,12 +1,17 @@
 using System;
+using System.Linq;
 using System.Threading.Tasks;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
+using MegaCrit.Sts2.Core.Entities.Creatures;
+using MegaCrit.Sts2.Core.Entities.Players;
+using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.Logging;
 using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Models.Characters;
 using MegaCrit.Sts2.Core.Nodes;
 using MegaCrit.Sts2.Core.Nodes.Screens;
 using MegaCrit.Sts2.Core.Nodes.Screens.Capstones;
@@ -63,21 +68,94 @@ internal static class SandboxCompendium
         }
     }
 
-    public static void AddEnergy()
+    public static void AddEnergy(int amount)
     {
         if (InSandboxCombat)
         {
-            TaskHelper.RunSafely(PlayerCmd.GainEnergy(1m, SandboxMode.CurrentPlayer!));
+            TaskHelper.RunSafely(PlayerCmd.GainEnergy(amount, SandboxMode.CurrentPlayer!));
         }
     }
 
-    public static void AddStar()
+    public static string ResourceName => SandboxMode.CurrentPlayer?.Character switch
+    {
+        Fool => "Arrows",
+        Defect => "Orb slots",
+        Necrobinder => "Summon",
+        _ => "Stars"
+    };
+
+    public static void AddResource(int amount)
     {
         if (InSandboxCombat)
         {
-            TaskHelper.RunSafely(PlayerCmd.GainStars(1m, SandboxMode.CurrentPlayer!));
+            TaskHelper.RunSafely(AddResource(SandboxMode.CurrentPlayer!, amount));
         }
     }
+
+    private static async Task AddResource(Player player, int amount)
+    {
+        switch (player.Character)
+        {
+            case Fool:
+                for (int i = 0; i < amount; i++)
+                {
+                    ArrowCmd.GainArrowSlot(player);
+                }
+                break;
+            case Defect:
+                await OrbCmd.AddSlots(player, amount);
+                break;
+            case Necrobinder:
+                await OstyCmd.Summon(new BlockingPlayerChoiceContext(), player, amount, null);
+                break;
+            default:
+                await PlayerCmd.GainStars(amount, player);
+                break;
+        }
+    }
+
+    public static int GetPowerAmount(PowerModel power, bool onSandbag)
+    {
+        return InSandboxCombat ? PowerTarget(onSandbag)?.GetPower(power.Id)?.Amount ?? 0 : 0;
+    }
+
+    public static async Task SetPowerAmount(PowerModel power, bool onSandbag, int amount)
+    {
+        Creature? target = InSandboxCombat ? PowerTarget(onSandbag) : null;
+        if (target == null)
+        {
+            return;
+        }
+
+        PowerModel? existing = target.GetPower(power.Id);
+        int change = amount - (existing?.Amount ?? 0);
+        if (amount == 0)
+        {
+            await PowerCmd.Remove(existing);
+        }
+        else if (change != 0)
+        {
+            await PowerCmd.Apply(
+                new BlockingPlayerChoiceContext(), power.ToMutable(), target, change, SandboxMode.CurrentPlayer!.Creature, null);
+        }
+    }
+
+    private static Creature? PowerTarget(bool onSandbag)
+    {
+        return onSandbag ? CurrentSandbag?.Creature : SandboxMode.CurrentPlayer?.Creature;
+    }
+
+    public static void SetAttackDamage(int damage)
+    {
+        if (InSandboxCombat)
+        {
+            CurrentSandbag?.SetAttackDamage(damage);
+        }
+    }
+
+    private static SandbagMonster? CurrentSandbag =>
+        SandboxMode.CurrentPlayer?.Creature.CombatState?.Enemies
+            .Select(e => e.Monster).OfType<SandbagMonster>().FirstOrDefault();
 
     public static async Task AddCard(CardModel source, PileType pileType, bool addUpgraded)
     {
@@ -91,26 +169,26 @@ internal static class SandboxCompendium
             }
 
             CardModel canonical = ModelDb.GetById<CardModel>(source.Id);
-            if (pileType == PileType.Deck)
+            CardModel combatCard = combatState.CreateCard(canonical, player);
+            ApplyUpgradeLevel(combatCard, source, addUpgraded);
+            CardPileAddResult result = await CardPileCmd.AddGeneratedCardToCombat(
+                combatCard,
+                pileType,
+                player,
+                CardPilePosition.Bottom);
+            if (!result.success)
             {
-                CardModel deckCard = player.RunState.CreateCard(canonical, player);
-                ApplyUpgradeLevel(deckCard, source, addUpgraded);
-                await CardPileCmd.Add(deckCard, PileType.Deck, CardPilePosition.Bottom);
-            }
-            else
-            {
-                CardModel combatCard = combatState.CreateCard(canonical, player);
-                ApplyUpgradeLevel(combatCard, source, addUpgraded);
-                CardPileAddResult result = await CardPileCmd.AddGeneratedCardToCombat(
-                    combatCard,
-                    pileType,
-                    player,
-                    CardPilePosition.Bottom);
-                if (!result.success && combatCard.Pile == null && combatState.ContainsCard(combatCard))
+                if (combatCard.Pile == null && combatState.ContainsCard(combatCard))
                 {
                     combatState.RemoveCard(combatCard);
                 }
+                return;
             }
+
+            // Remember the card in the deck so RESTART FIGHT keeps the build.
+            CardModel deckCard = player.RunState.CreateCard(canonical, player);
+            ApplyUpgradeLevel(deckCard, source, addUpgraded);
+            player.Deck.AddInternal(deckCard);
             Log.Info($"[Sandbag] added {source.Id.Entry} to {pileType}");
         }
         catch (Exception ex)
