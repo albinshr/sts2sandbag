@@ -1,3 +1,7 @@
 **/bin/
 **/obj/
+workshop/content/
+workshop/uploaded_content.txt
+mod-uploader.log
+dist/
 .DS_Store

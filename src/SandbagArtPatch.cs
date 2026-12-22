@@ -1,8 +1,8 @@
 using System;
-using System.IO;
 using Godot;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Logging;
+using MegaCrit.Sts2.Core.Modding;
 using MegaCrit.Sts2.Core.Nodes.Combat;
 
 namespace Sandbag;
@@ -51,25 +51,20 @@ internal static class SandbagArtPatch
 
     private static Texture2D? LoadSandbagTexture()
     {
-        string path = Path.Combine(GetModDirectory(), "art", "sandbag.png");
-        Image? image = Image.LoadFromFile(path);
-        if (image == null)
+        byte[]? bytes = ModStorage.For("Sandbag").ReadModFolderBytes("art/sandbag.png");
+        if (bytes == null)
         {
-            Log.Error($"[Sandbag] could not load art at {path}");
+            Log.Error("[Sandbag] could not read art/sandbag.png from the mod folder");
+            return null;
+        }
+
+        var image = new Image();
+        Error error = image.LoadPngFromBuffer(bytes);
+        if (error != Error.Ok)
+        {
+            Log.Error($"[Sandbag] could not decode art/sandbag.png: {error}");
             return null;
         }
         return ImageTexture.CreateFromImage(image);
-    }
-
-    private static string GetModDirectory()
-    {
-        string location = typeof(ModEntry).Assembly.Location;
-        if (!string.IsNullOrEmpty(location))
-        {
-            return Path.GetDirectoryName(location)!;
-        }
-        return Path.Combine(
-            System.Environment.GetFolderPath(System.Environment.SpecialFolder.ApplicationData),
-            "Steam/steamapps/common/Slay the Spire 2/SlayTheSpire2.app/Contents/MacOS/mods/Sandbag");
     }
 }

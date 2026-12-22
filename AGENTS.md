@@ -8,6 +8,15 @@
 
 This runs `$HOME/.dotnet/dotnet build src -c Release` and installs into the macOS Steam STS2 mod folder. Override with `DOTNET` or `MODS`.
 
+## Release packaging
+
+- Manual-install zip and staged Workshop content: `./scripts/build-release.sh`
+- Workshop content only: `./scripts/build-workshop.sh`
+- Workshop cover after sprite/branding changes: `uv run --with pillow python3 scripts/build-workshop-image.py`
+- Workshop maintainer steps: `docs/WORKSHOP.md`
+
+`workshop/content/` and `dist/` are generated and ignored.
+
 ## Verification
 
 - Build: `DOTNET_ROOT=$HOME/.dotnet $HOME/.dotnet/dotnet build src -c Release`

@@ -2,7 +2,7 @@
   "id": "Sandbag",
   "name": "Sandbag Mode",
   "author": "Albinshr",
-  "description": "Adds a sandbox battle with an empty deck, a high-HP sandbag, and card picker buttons.",
+  "description": "Adds a sandbox battle for testing cards, relics, powers, characters, and damage against a durable sandbag.",
   "version": "0.3.3",
   "has_pck": false,
   "has_dll": true,
