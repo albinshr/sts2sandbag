@@ -12,7 +12,7 @@ This runs `$HOME/.dotnet/dotnet build src -c Release` and installs into the macO
 
 - Manual-install zip and staged Workshop content: `./scripts/build-release.sh`
 - Workshop content only: `./scripts/build-workshop.sh`
-- Workshop cover after sprite/branding changes: `uv run --with pillow python3 scripts/build-workshop-image.py`
+- Workshop cover and previews after screenshot/branding changes: `uv run --with pillow python3 scripts/build-workshop-image.py`
 - Workshop maintainer steps: `docs/WORKSHOP.md`
 
 `workshop/content/` and `dist/` are generated and ignored.
@@ -49,6 +49,10 @@ Use a temporary `HOME` and a temporary working directory containing `steam_appid
 ```
 
 Then run the game binary with `--headless --log-file <path>`. Inspect the log for `[Sandbag] loaded: 28/28 patches applied`. Steam cloud can copy real profile data into the temporary home; do not use this method to test progression-changing behavior.
+
+## Isolated graphical capture
+
+A second graphical game instance can run beside the user's game when launched directly with a temporary `HOME` from a temporary working directory containing `steam_appid.txt`. Seed `settings.save` after the first launch. Add disabled entries for every other local and Workshop mod to `mod_settings.mod_list`; mods missing from that list default to enabled. Use temporary probe code plus `MegaCrit.Sts2.Core.Debug.ViewportCapture.GrabAsync()` for exact 1920x1080 viewport frames. Never commit probe or auto-start code. Restore source and reinstall a clean DLL immediately after capturing.
 
 ## Compendium runtime verification
 
