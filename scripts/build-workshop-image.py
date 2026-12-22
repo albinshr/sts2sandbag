@@ -17,8 +17,10 @@ GOLD = (255, 205, 45)
 WHITE = (255, 255, 255)
 COVER_SIZE = (1024, 621)
 # Tight crop around the impact, damage meter, and Workshop controls in the 1920x1080 source.
-# Top edge stays below the version watermark (ends y143), bottom edge above the card row (y~857).
-COVER_CROP = (750, 150, 1900, 848)
+# Top edge stays below the version watermark (ends y144), bottom edge above the card glow
+# (starts ~y845 near x950). Width narrowed from the left so the height fits that clean window
+# at the cover aspect ratio.
+COVER_CROP = (790, 150, 1900, 823)
 STEAM_IMAGE_LIMIT = 1_000_000
 
 
@@ -108,6 +110,11 @@ def build_previews():
         Image.open(IMAGES / "card-compendium.jpg").convert("RGB"),
         "3-add-any-card.jpg",
         "Add any card, upgraded or normal",
+    )
+    save_preview(
+        Image.open(IMAGES / "main-menu.jpg").convert("RGB"),
+        "4-main-menu.jpg",
+        "Open sandbag mode from the main menu",
     )
 
 
