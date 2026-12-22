@@ -17,7 +17,8 @@ GOLD = (255, 205, 45)
 WHITE = (255, 255, 255)
 COVER_SIZE = (1024, 621)
 # Tight crop around the impact, damage meter, and Workshop controls in the 1920x1080 source.
-COVER_CROP = (750, 166, 1900, 864)
+# Top edge stays below the version watermark (ends y143), bottom edge above the card row (y~857).
+COVER_CROP = (750, 150, 1900, 848)
 STEAM_IMAGE_LIMIT = 1_000_000
 
 
