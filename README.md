@@ -3,8 +3,18 @@
 Sandbag Mode is a combat sandbox mod. It adds a **SANDBAG** entry to the main menu and starts a controlled fight where you can build, tune, restart, and measure test decks without touching a normal run.
 
 <p align="center">
-  <img src="workshop/image.png" alt="Sandbag Mode artwork showing the training sandbag" width="880">
+  <img src="workshop/image.png" alt="Sandbag Mode cover showing a 161 damage hit on the training sandbag" width="880">
 </p>
+
+## Screenshots
+
+<p align="center">
+  <img src="images/sandbag-impact.jpg" alt="Real sandbox gameplay showing a 161 damage hit, damage meter, cards, relics, and powers" width="880">
+</p>
+
+| Tune the fight live | Add any card |
+| --- | --- |
+| ![Sandbox controls for energy, powers, sandbag attack damage, restart, and character switching](images/sandbox-controls.jpg) | ![Sandbox card library with ADD TO HAND and ADD TO DRAW buttons under every card](images/card-compendium.jpg) |
 
 ## Download
 
@@ -130,12 +140,13 @@ Use a transparent PNG. The mod scales it to the enemy hitbox. Restart the combat
 ```text
 src/                       C# mod source
 art/sandbag.png            active replaceable sprite
+images/                    real gameplay screenshots used in docs and Workshop images
 scripts/install.sh         build and local install script
 scripts/build-release.sh   build the manual-install zip
 scripts/build-workshop.sh  build and stage Workshop content
-scripts/build-workshop-image.py  regenerate the Workshop cover
+scripts/build-workshop-image.py  regenerate the Workshop cover and previews
 scripts/upload-workshop.sh upload the Workshop workspace
-workshop/                  Steam Workshop metadata and cover
+workshop/                  Steam Workshop metadata, cover, and previews
 docs/WORKSHOP.md           Workshop maintainer steps
 ```
 

@@ -7,7 +7,7 @@ This repo has a Workshop workspace in `workshop/`. The generated mod files in `w
 1. Download `ModUploader-osx-arm64.zip` from Mega Crit's official [sts2-mod-uploader v0.4.0 release](https://github.com/megacrit/sts2-mod-uploader/releases/tag/v0.4.0).
 2. Extract it somewhere outside this repo, for example `~/tools/sts2-mod-uploader/`.
 3. Open the Steam client and sign in with the account that will own the Workshop item.
-4. Review `workshop/workshop.json`, `workshop/description.txt`, and `workshop/image.png`. Regenerate the cover with `uv run --with pillow python3 scripts/build-workshop-image.py` if the sprite or branding changes.
+4. Review `workshop/workshop.json`, `workshop/description.txt`, `workshop/image.png`, and `workshop/previews/`. Regenerate the cover and previews with `uv run --with pillow python3 scripts/build-workshop-image.py` if the screenshots or branding change.
 
 The first upload uses `"visibility": "private"`. Keep it private until the build passes review and you are ready to publish.
 
