@@ -1,8 +1,8 @@
 {
   "title": "Sandbag Mode",
   "description": null,
-  "visibility": "private",
-  "changeNote": "Updated cover and preview screenshots",
+  "visibility": "public",
+  "changeNote": "Public release",
   "tags": ["QoL"],
   "dependencies": [],
   "contentDescriptors": []
