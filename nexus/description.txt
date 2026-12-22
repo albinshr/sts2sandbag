@@ -1,0 +1,34 @@
+Sandbag Mode adds a training sandbox to the main menu. Start a controlled combat with an empty deck, no relics, 1000 HP, and a nearly indestructible sandbag. Build, tune, restart, and measure test decks without touching a normal run.
+
+[b]Features[/b]
+[list]
+[*] Add any card to your hand or draw pile, upgraded or normal
+[*] Add relics without changing profile discovery
+[*] Test every playable character and character resource
+[*] Tune energy, resources, buffs, debuffs, and sandbag attack damage
+[*] Restart instantly with the same build
+[*] Track the last hit, damage this turn, total damage, and average damage per turn
+[*] Sandbox only; normal runs and profile stats are not changed
+[/list]
+
+Click SANDBAG on the main menu. Use + CARDS and + RELICS to build the test, CONTROLS to tune the fight, CHARACTER to switch characters, and RESTART to run the same build again.
+
+The sandbox compendium bypasses normal unlock and pool restrictions only inside the sandbox. Adding relics there does not mark them as seen in your profile. Killing the sandbag is not recorded in profile stats.
+
+[b]Installation[/b]
+[list]
+[*] Download the zip and extract it.
+[*] Copy its [b]mods[/b] folder into the Slay the Spire 2 game folder:
+Windows/Linux: [i]steamapps/common/Slay the Spire 2/[/i]
+macOS: [i]steamapps/common/Slay the Spire 2/SlayTheSpire2.app/Contents/MacOS/[/i]
+[*] The result should be [i]mods/Sandbag/Sandbag.dll[/i] next to [i]Sandbag.json[/i] and [i]art/sandbag.png[/i].
+[*] Launch the game with mods and enable Sandbag Mode in the game's mod menu if needed.
+[/list]
+
+[b]Requirements[/b]
+Slay the Spire 2 v0.115.0 or newer. No other dependencies. Future game updates can break compatibility until the mod is updated.
+
+[b]Multiplayer[/b]
+Sandbag starts only a local singleplayer sandbox and does not change normal runs. Its manifest sets affects_gameplay to false, so it does not block multiplayer with players who do not have the mod.
+
+Source code: [url=https://github.com/albinshr/sts2sandbag]github.com/albinshr/sts2sandbag[/url]
